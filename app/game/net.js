@@ -1,12 +1,12 @@
 // Online: up to four people in one room, joined by a code. Every game runs the whole fight itself; only what people press travels, straight from game to game.
 // The code finds the other game through two free public WebTorrent matchmakers, made for introducing two computers. They pass on one question and one answer, locked with the room code, and nothing after that.
 import*as GM from'./game.js';
-const{G,cam}=GM;export const VER='3d-3';
+const{G,cam}=GM;export const VER='3d-4';
 const HUBS=['wss://tracker.openwebtorrent.com','wss://tracker.webtorrent.dev'],AB='ACDEFGHJKLMNPQRTUVWXY34679',CLS=['phantom','jugg','arcanist'],MAX=4,W=9;
 export const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
 export const N={on:0,run:0,host:0,code:'',me:0,players:[],opts:{n:0,lv:'normal',style:'fast',map:'street'},msg:'',ping:0,wait:0,D:3,gid:0,ui:()=>{},begin:()=>{},gone:()=>{}};
 const clean=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9 _-]/g,'').trim().slice(0,10),okC=c=>CLS.includes(c)?c:'phantom',rs=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>AB[v%AB.length]).join('');
-const okO=o=>({n:Math.max(0,Math.min(3,o?.n|0)),lv:['easy','normal','hard'].includes(o?.lv)?o.lv:'normal',style:o?.style==='parry'?'parry':'fast',map:o?.map==='forest'?'forest':'street'});
+const okO=o=>({n:Math.max(0,Math.min(3,o?.n|0)),lv:['easy','normal','hard'].includes(o?.lv)?o.lv:'normal',style:o?.style==='parry'?'parry':'fast',map:['forest','town'].includes(o?.map)?o.map:'street'});
 let post=null,L=[],who={name:'',cls:'phantom'},timer=0; // L: the open lines, one to every guest for the host, one to the host for a guest
 const say=m=>{N.msg=m;N.ui()};
 

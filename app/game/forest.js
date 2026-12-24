@@ -1,7 +1,7 @@
 // The second map: a jungle at dusk. Giant trees with walkways between them, a ruined temple, a stream. Same boxes and rules as the street (world.js).
 // The layout is fixed numbers and its own small number row (R), so every computer builds the same forest.
 import*as T from'three';import{rnd}from'./rng.js';import*as WD from'./world.js';import{W,addBox,delBox,addProp,TX,floorAt,breakBox,hurtBox,nearBoxes}from'./world.js';
-export const TILES=['grass','dirt','bark','carved','stone','leaves','water','ring'],PICS=['bush','fern','fern2','tuft','shroom','oak','pine','vine','oak_1','oak_4'],PROPS=['pot','idol','brazier','boulder','column','jcrate','rock','stump'];
+export const WIDE=2050,TILES=['grass','dirt','bark','carved','stone','leaves','water','ring'],PICS=['bush','fern','fern2','tuft','shroom','oak','pine','vine','oak_1','oak_4'],PROPS=['pot','idol','brazier','boulder','column','jcrate','rock','stump'];
 const G0=22,UP=620,TF=74,E=3360,F=2360,hy=Math.hypot,P2=Math.PI/2;
 export const SPOTS=[[-520,0,60],[620,0,40],[0,0,-640],[-160,0,1250],[-2350,0,150],[2450,0,150],[-1350,0,-1150],[1050,0,1500]];
 /* a lying trunk to pick up: bark round it, rings at both ends */
@@ -17,8 +17,8 @@ const wet=(x,z)=>line(STREAM,x,z)<1,way=(x,z)=>Math.min(line(ROAD,x,z),line(SIDE
 
 const uvw=(w,h,s)=>[0,0,w/s,h/s];
 /* a box with the same picture on every side, another on top; gives back its pieces */
-const block=(x0,x1,y0,y1,z0,z1,side,top=side,s=300,st=s,o={})=>{const r=[],q=(b,...a)=>r.push([b,b.quad(...a)]),v=y0/s,h=(y1-y0)/s,x=(x1-x0)/s,z=(z1-z0)/s,a=o.u||0;q(side,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],[a,v,a+x,v+h]);q(side,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],[a,v,a+x,v+h]);q(side,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],[a,v,a+z,v+h]);q(side,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],[a,v,a+z,v+h]);q(top,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],[x0/st,-z1/st,x1/st,-z0/st]);if(o.under)q(side,[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],[0,0,x,z]);return r};
-const solid=(x0,x1,y0,y1,z0,z1,o)=>addBox({x0,x1,y0,y1,z0,z1,...o});
+export const block=(x0,x1,y0,y1,z0,z1,side,top=side,s=300,st=s,o={})=>{const r=[],q=(b,...a)=>r.push([b,b.quad(...a)]),v=y0/s,h=(y1-y0)/s,x=(x1-x0)/s,z=(z1-z0)/s,a=o.u||0;q(side,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],[a,v,a+x,v+h]);q(side,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],[a,v,a+x,v+h]);q(side,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],[a,v,a+z,v+h]);q(side,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],[a,v,a+z,v+h]);q(top,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],[x0/st,-z1/st,x1/st,-z0/st]);if(o.under)q(side,[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],[0,0,x,z]);return r};
+export const solid=(x0,x1,y0,y1,z0,z1,o)=>addBox({x0,x1,y0,y1,z0,z1,...o});
 /* upright pictures standing crosswise; for leaves the light comes from above on every side */
 const cross=(b,x,y,z,w,h,a,n=2,t=[0,0,1,1])=>{const r=[];for(let i=0;i<n;i++){const c=Math.cos(a+i*Math.PI/n)*w/2,s=Math.sin(a+i*Math.PI/n)*w/2;r.push([b,b.quad([x-c,y,z-s],[x+c,y,z+s],[x+c,y+h,z+s],[x-c,y+h,z-s],[.25,.94,.25],t)])}return r};
 /* eight-sided trunk piece */

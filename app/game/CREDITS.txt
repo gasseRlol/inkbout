@@ -4,4 +4,4 @@ Phantom 3D body made with Meshy (https://www.meshy.ai), CC BY 4.0. Helmet shorte
 Arcanist 3D body made with Meshy (https://www.meshy.ai), CC BY 4.0. Colours and bones added for Inkbout.
 three.js (https://threejs.org), MIT licence, see lib/LICENSE.
 Fonts: Silkscreen by Jason Kottke and Pixelify Sans by Stefie Justprince, SIL Open Font License 1.1 (https://openfontlicense.org).
-Effect, street and forest pictures: made with Google Flow for Inkbout.
+Effect, street, forest, town and menu card pictures: made with Google Flow for Inkbout.

@@ -5,8 +5,8 @@ If Windows says "Windows protected your PC", click More info, then Run anyway.
 F11 switches full screen. All the keys are listed on the menu.
 
 Online with a friend
-  One of you: Mode "Online with a friend", then Host a room. Send your friend the 6 letter code.
-  The other: Mode "Online with a friend", type the code, press Join.
+  One of you: press Online, then Host a room. Send your friend the 6 letter code.
+  The other: press Online, type the code, press Join.
   The host presses Start. Up to four people fit in a room, and the host can add computers.
   If it cannot connect, turn off any VPN on both computers and try again.
   Both of you need the same version of the game.
