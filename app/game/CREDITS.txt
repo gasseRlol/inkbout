@@ -1,3 +1,7 @@
 Juggernaut 3D body made with Meshy (https://www.meshy.ai), CC BY 4.0. Colours, bones and cape added for Inkbout.
 Skeleton and moves: Quaternius Universal Animation Library 1 and 2 (CC0).
 Phantom 3D body made with Meshy (https://www.meshy.ai), CC BY 4.0. Helmet shortened, colours, bones and scarf added for Inkbout.
+Arcanist 3D body made with Meshy (https://www.meshy.ai), CC BY 4.0. Colours and bones added for Inkbout.
+three.js (https://threejs.org), MIT licence, see lib/LICENSE.
+Fonts: Silkscreen by Jason Kottke and Pixelify Sans by Stefie Justprince, SIL Open Font License 1.1 (https://openfontlicense.org).
+Effect, street and forest pictures: made with Google Flow for Inkbout.
