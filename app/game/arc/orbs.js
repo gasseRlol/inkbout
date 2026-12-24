@@ -5,7 +5,7 @@ import{ray,hurtBox,floorAt,R as BODY}from'../world.js';
 const hy=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,nop=()=>{},solidOnly=b=>b.soft,wallOnly=b=>b.soft||b.prop;
 const RING=[['a_orb',1],['a_orb2',1],['a_orb4',.52],['a_orb2',-1]];
 /* where the orb floats when it is at rest (the same place as in game.js) */
-const rest=(f,i)=>{const s=f.os&&f.os[i],k=s&&s.ok||0,a=f.yaw+(i?-1:1)*(1.25-k*.95),r=52+k*22;return[f.x+Math.sin(a)*r,f.y+122-k*22+Math.sin(ctx().G.t*.08+i*3)*7,f.z+Math.cos(a)*r]};
+const rest=(f,i)=>{const k=f.rk||0,a=f.yaw+(i?-1:1)*(1.25-k*.95),r=52+k*22;return[f.x+Math.sin(a)*r,f.y+122-k*22+Math.sin(ctx().G.t*.08+i*3)*7,f.z+Math.cos(a)*r]};
 const hide=(f,i,v)=>{const s=f.os&&f.os[i];if(s)s.material.uniforms.uA.value=v?-1:1};
 /* the frame of a throw: forwards, to his left, up */
 const frame=d=>{const l=hy(d[0],d[2])||1,L=[d[2]/l,0,-d[0]/l];return[d,L,[d[1]*L[2]-d[2]*L[1],d[2]*L[0]-d[0]*L[2],d[0]*L[1]-d[1]*L[0]]]};

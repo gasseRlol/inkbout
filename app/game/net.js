@@ -1,12 +1,12 @@
 // Online: up to four people in one room, joined by a code. Every game runs the whole fight itself; only what people press travels, straight from game to game.
 // The code finds the other game through two free public WebTorrent matchmakers, made for introducing two computers. They pass on one question and one answer, locked with the room code, and nothing after that.
 import*as GM from'./game.js';
-const{G,cam}=GM;export const VER='3d-1';
+const{G,cam}=GM;export const VER='3d-3';
 const HUBS=['wss://tracker.openwebtorrent.com','wss://tracker.webtorrent.dev'],AB='ACDEFGHJKLMNPQRTUVWXY34679',CLS=['phantom','jugg','arcanist'],MAX=4,W=9;
 export const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
-export const N={on:0,run:0,host:0,code:'',me:0,players:[],opts:{n:0,lv:'normal',style:'fast'},msg:'',ping:0,wait:0,D:3,gid:0,ui:()=>{},begin:()=>{},gone:()=>{}};
+export const N={on:0,run:0,host:0,code:'',me:0,players:[],opts:{n:0,lv:'normal',style:'fast',map:'street'},msg:'',ping:0,wait:0,D:3,gid:0,ui:()=>{},begin:()=>{},gone:()=>{}};
 const clean=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9 _-]/g,'').trim().slice(0,10),okC=c=>CLS.includes(c)?c:'phantom',rs=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>AB[v%AB.length]).join('');
-const okO=o=>({n:Math.max(0,Math.min(3,o?.n|0)),lv:['easy','normal','hard'].includes(o?.lv)?o.lv:'normal',style:o?.style==='parry'?'parry':'fast'});
+const okO=o=>({n:Math.max(0,Math.min(3,o?.n|0)),lv:['easy','normal','hard'].includes(o?.lv)?o.lv:'normal',style:o?.style==='parry'?'parry':'fast',map:o?.map==='forest'?'forest':'street'});
 let post=null,L=[],who={name:'',cls:'phantom'},timer=0; // L: the open lines, one to every guest for the host, one to the host for a guest
 const say=m=>{N.msg=m;N.ui()};
 
@@ -65,7 +65,7 @@ export const KEY=['J','S','R','S1','S2','H','V','G','U','Q','C','F','E','L'];
 export function start(keep){if(!N.host||!N.on)return;const far=L.filter(l=>l.p>=0).map(l=>l.rtt/2).sort((a,b)=>b-a),ms=(far[0]||0)+(far[1]||0),D=Math.max(2,Math.min(14,Math.ceil((ms+10)/16.7)+1));const m={t:'start',g:N.gid+1,seed:crypto.getRandomValues(new Int32Array(1))[0],D,players:N.players,opts:N.opts,keep:keep||null};all(m);go(m)}
 function go(m){const P=(Array.isArray(m.players)?m.players:[]).slice(0,MAX).map(p=>({name:clean(p?.name)||'?',cls:okC(p?.cls)}));if(P.length<1||N.me>=P.length)return;N.gid=m.g|0;N.D=Math.max(2,Math.min(16,m.D|0));N.players=P;N.opts=okO(m.opts);const n=P.length;Object.assign(N,{run:1,ended:0,I:P.map(()=>new Map),hi:P.map(()=>0),out:P.map(()=>0),sums:new Map,theirs:new Map,wait:0,press:0,next:1,stall:0,lateT:0,bad:0});
  for(const l of L){l.ack=P.map(()=>0);l.tick=0}const o=new Int32Array(W);o[2]=o[3]=0;o[4]=32767;o[7]=-1;for(let p=0;p<n;p++)for(let k=1;k<=N.D;k++)put(p,k,o);
- GM.start({mode:'match',players:P,me:N.me,n:Math.min(N.opts.n,MAX-n),lv:N.opts.lv,style:N.opts.style,seed:m.seed|0,keep:Array.isArray(m.keep)?m.keep.map(q=>[Math.max(0,Math.min(4,q?.[0]|0)),Math.max(0,Math.min(1,+q?.[1]||0))]):null});N.sim=GM.hero().inp;GM.hero().inp={mx:0,mz:0,aim:[0,0,1],hold:0,jump:0};N.begin()}
+ GM.start({mode:'match',players:P,me:N.me,n:Math.min(N.opts.n,MAX-n),lv:N.opts.lv,style:N.opts.style,map:N.opts.map,seed:m.seed|0,keep:Array.isArray(m.keep)?m.keep.map(q=>[Math.max(0,Math.min(4,q?.[0]|0)),Math.max(0,Math.min(1,+q?.[1]||0))]):null});N.sim=GM.hero().inp;GM.hero().inp={mx:0,mz:0,aim:[0,0,1],hold:0,jump:0};N.begin()}
 const put=(p,k,a)=>{const I=N.I[p];if(k<=N.hi[p]||I.has(k))return;I.set(k,a);while(I.has(N.hi[p]+1))N.hi[p]++};
 export const press=k=>{const i=KEY.indexOf(k);if(i>=0)N.press|=1<<i};
 /* the next tick can run once everybody's keys for it are here */
