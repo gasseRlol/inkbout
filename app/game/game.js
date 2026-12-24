@@ -350,7 +350,7 @@ function tick(f){let I=f.inp;const B=f.buf;for(const k in B)if(B[k]>0)B[k]--;
  const s=f.K.walk*(G.par?.86:1)*(f.ol?.62:1)*(f.carry?.72:1)*(f.slow>G.t?.5:1),k=up?.12:f.ice>G.t?.045:.42;f.vx+=(I.mx*s-f.vx)*k;f.vz+=(I.mz*s-f.vz)*k;const fall=f.vy;const h=phys(f,Math.abs(f.vy)<3&&up?.55:1,1);
  if(up){if(h.land){set(f,'land');if(fall<-14){fx('dust',f.x,f.y+5,f.z,f,[0,1,0],.8);snd('thud',f)}}else if(f.st!=='air')set(f,'air');else if(mv&&catchWall(f))return}else if(f.st==='land'){if(f.t>5||mv)set(f,mv?'run':'idle')}else if(mv){if(f.st!=='run')set(f,'run')}else if(f.st!=='idle')set(f,'idle');
  if(mv||f.lock||f.carry){const a=f.lock?Math.atan2(f.lock.x-f.x,f.lock.z-f.z):f.carry?Math.atan2(I.aim[0],I.aim[2]):Math.atan2(I.mx,I.mz);f.yaw+=wrap(a-f.yaw)*.3}
- if(f.carry){f.cT++;const p=f.carry;if(!I.e){drop(f);f.cd.E=20}else if(f.swing>260&&f.cT>12)throwCarry(f)}
+ if(f.carry){f.cT++;const p=f.carry;/* E lifts it, E again throws it */if(B.E>0){B.E=0;if(f.cT>8)throwCarry(f)}}
  if(G.par&&I.r&&!(f.buf.R>0)&&!f.carry&&!air(f)&&free(f)&&canParry(f)&&!(B.L>0||B.S>0||B.J>0||B.S1>0||B.S2>0||B.H>0||B.E>0)){f.pw=0;f.mv=null;set(f,'parry');return}
  tickPress(f,1)}
 const q0=h=>h.x||h.z;
@@ -409,11 +409,11 @@ function think(f){const b=f.bot,I=f.inp,L=LV[b.lv];I.hold=0;I.jump=0;I.r=b.gh>0?
  let mx=dx/d,mz=dz/d;const seen=b.block>0;if(b.t%6===0){const q=ray({x:f.x,y:f.y+60,z:f.z},{x:mx,y:0,z:mz},Math.min(d,220),x=>x.soft);b.block=q&&q.b.y1>f.y+30?18:(b.block||0)-6;b.q=q&&q.b}
  if(toO&&dn<130&&!seen){mx=mx*(-.2)+-mz*b.s;mz=mz*(-.2)+dx/d*b.s;if(rnd()<.02)b.s*=-1}else if(seen){const s=b.s;const x=mx*.35-mz*s,z=mz*.35+mx*s;mx=x;mz=z;if(rnd()<.012)b.s*=-1}const ml=Math.hypot(mx,mz)||1;I.mx=mx/ml;I.mz=mz/ml;if(toO&&dn<75&&!seen&&!['idle','run'].includes(f.st)){I.mx=I.mz=0}
  /* magic is thrown from afar: he keeps away and to the side */const L1=KIT[f.cls][f.wpn]?.L1,mage=!!L1?.cast&&!L1.hits.length&&f.oa<2,sk=!!KIT[f.cls][f.wpn]?.S1;if(mage&&toO&&!seen&&dn<430){const k=dn<240?-.8:.12;I.mx=ax/(dn||1)*k-az/(dn||1)*b.s*.8;I.mz=az/(dn||1)*k+ax/(dn||1)*b.s*.8;if(rnd()<.012)b.s*=-1}
- if(f.carry){I.e=1;f.swing=b.t%50>40?400:0;return}I.e=0;
+ if(f.carry){if(b.t%50===45)B.E=8;return}I.e=0;
  if(f.st==='scope'){I.h=f.sn.c<48?1:0;I.mx=I.mz=0;return}
  const hk=f.card==='hook'&&!SK.joined(f),jd=SK.joined(f),ck=f.card&&!hk&&!(f.cd.S3>0);
  {const q=incoming(f);if(q&&ck&&f.card==='mirror'&&!jd&&b.rq!==q.nW&&rnd()<L.par*1.6){b.rq=q.nW;B.H=8;return}if(!G.par&&q&&b.rq!==q.nW&&canParry(f)){b.rq=q.nW;if(rnd()<L.par*.7){B.R=8;b.gh=16}}}
- if(f.ult>=1&&toO&&!seen&&Math.abs(dy)<200&&f.st!=='hit'&&f.st!=='down'&&!invul(o)){if((b.uw=(b.uw||0)+1)>40&&dn<(f.cls==='phantom'?640:f.cls==='jugg'?390:900)&&rnd()<.05){b.uw=0;I.r=0;B.U=8;return}}{const q=threat(f);if(q&&b.tq!==q.sid&&f.st!=='hit'){b.tq=q.sid;b.tr=rnd()<L.jp?1:0}if(q&&b.tr&&b.tq===q.sid&&inRing(f,q)){let x=f.x-q.ulP.x,z=f.z-q.ulP.z;const l=Math.hypot(x,z)||1;I.mx=x/l;I.mz=z/l;I.r=0;if(G.t%9===0)B.S=6;return}
+ if(f.ult>=1&&toO&&!seen&&Math.abs(dy)<200&&f.st!=='hit'&&f.st!=='down'&&!invul(o)){if((b.uw=(b.uw||0)+1)>40&&dn<(f.cls==='phantom'?950:f.cls==='jugg'?590:1100)&&rnd()<.05){b.uw=0;I.r=0;B.U=8;return}}{const q=threat(f);if(q&&b.tq!==q.sid&&f.st!=='hit'){b.tq=q.sid;b.tr=rnd()<L.jp?1:0}if(q&&b.tr&&b.tq===q.sid&&inRing(f,q)){let x=f.x-q.ulP.x,z=f.z-q.ulP.z;const l=Math.hypot(x,z)||1;I.mx=x/l;I.mz=z/l;I.r=0;if(G.t%9===0)B.S=6;return}
   const w=b.tr&&!air(f)&&MG.LIVE.find(w=>w.k==='wave'&&w.by.sid===b.tq&&w.r!=null);if(w){const d=d2(f,w.by)-w.r;if(d>0&&d<230)B.J=8}}
  if(G.par&&toO&&!seen&&close(f,o,L,dn,dy,ax/(dn||1),az/(dn||1),mage))return;
  if(b.t%L.th)return;const near=toO&&dn<210&&Math.abs(dy)<150&&!seen,aim=o.st==='atk'&&d2(o,f)<230;
