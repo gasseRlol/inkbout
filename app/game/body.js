@@ -17,6 +17,8 @@ export const setOf=(cls,k)=>SETS[cls][k];
 const V=new T.Vector3();
 /* from turn a to turn b, k of the way; k over 1 goes on past b */
 const turn=(a,b,k,o)=>{let bx=b.x,by=b.y,bz=b.z,bw=b.w,c=a.x*bx+a.y*by+a.z*bz+a.w*bw;if(c<0){c=-c;bx=-bx;by=-by;bz=-bz;bw=-bw}let p=1-k,q=k;if(c<.9995){const t=Math.acos(c),s=Math.sin(t);p=Math.sin(p*t)/s;q=Math.sin(q*t)/s}return o.set(a.x*p+bx*q,a.y*p+by*q,a.z*p+bz*q,a.w*p+bw*q).normalize()};
+/* in a blow the body goes first, then the arm, the forearm, the hand and last the blade */
+const LATE=n=>/^hand|^(index|middle|ring|pinky|thumb)/.test(n)?.34:/^lowerarm/.test(n)?.24:/^upperarm/.test(n)?.12:/^(neck|Head)/.test(n)?.1:0,DRAG=.42,LT={};
 const STR={arcanist:{},jugg:{},phantom:{}},LQ=new T.Quaternion(),LV=new T.Vector3();
 export class Body{
  constructor(cls,id){this.cls=cls;this.holder=new T.Group();this.turn=new T.Group();this.turn.rotation.y=-.42;this.holder.add(this.turn);this.holder.updateMatrixWorld(true);
@@ -30,11 +32,11 @@ export class Body{
  /* shows picture x of a set: 2.4 is a little less than half of the way from picture 2 to picture 3 (round again from the last to the first in a loop). w: how far he has come from the way he stood when this set began, 0 to 1, a little over 1 to draw further back. Without w it is only looked up, not shown */
  pose(k,x,w,round,id=0){const S=SETS[this.cls][k];if(!S)return false;const N=S.f.length;x=Math.max(0,round?x%N:Math.min(N-1,x));const i=Math.floor(x+1e-6),u=Math.max(0,x-i),i2=round?(i+1)%N:Math.min(N-1,i+1),F=this.F;
   const sk=k+this.gear+id;if(w!=null&&this.sk!==sk){this.sk=sk;this.from=this.now||null;this.now=null}
-  if(w==null&&this.key===k&&this.idx===i&&!this.mid)return true;this.key=k;this.idx=i;const A=this.made(k,i),B=u>.02?this.made(k,i2):A,M=this.from,to=w==null||!M||Math.abs(w-1)<.004?null:M;this.mid=B!==A||!!to;F.cur=null;
+  if(w==null&&this.key===k&&this.idx===i&&!this.mid)return true;this.key=k;this.idx=i;const A=this.made(k,i),B=u>.02?this.made(k,i2):A,M=this.from,to=w==null||!M||Math.abs(w-1)<.004?null:M;this.mid=B!==A||!!to;const late=d=>Math.max(0,Math.min(1,u*(1+DRAG)-d));F.cur=null;
   const rp=F.root.position.copy(A.r[0]),rr=F.root.rotation.copy(A.r[1]);if(B!==A){rp.lerp(B.r[0],u);/* he turns the way the numbers say, not the short way; round a full turn he goes on */const y=B.r[1].y-A.r[1].y,t=round||Math.abs(y)>3.6?Math.atan2(Math.sin(y),Math.cos(y)):y;rr.set(A.r[1].x+(B.r[1].x-A.r[1].x)*u,A.r[1].y+t*u,A.r[1].z,A.r[1].order)}
   if(to){rp.lerpVectors(to.rp,rp,Math.min(1.05,w));turn(to.rq,F.root.quaternion,w,F.root.quaternion)}
-  for(let n=0;n<A.b.length;n++){const[nm,q,p]=A.b[n],o=F.b[nm];if(B!==A){turn(q,B.b[n][1],u,o.quaternion);o.position.lerpVectors(p,B.b[n][2],u)}else{o.quaternion.copy(q);o.position.copy(p)}if(to){const h=to.b[n];turn(h[0],o.quaternion,w,o.quaternion);o.position.lerpVectors(h[1],o.position,Math.min(1,w))}}
-  F.swords.forEach((s,j)=>{const a=A.s[j],b=B.s[j];if(!a)return;if(b&&B!==A)turn(a[0],b[0],u,s.quaternion);else s.quaternion.copy(a[0]);s.visible=(u<.5||!b?a:b)[1];const h=to&&to.s[j];if(h)turn(h,s.quaternion,w,s.quaternion)});const nr=u<.5?A:B;for(const g of F.gs||[])g.visible=nr.ng;for(const g of F.bt||[])g.visible=nr.nb;
+  for(let n=0;n<A.b.length;n++){const[nm,q,p]=A.b[n],o=F.b[nm];if(B!==A){turn(q,B.b[n][1],id?late(LT[nm]??=LATE(nm)):u,o.quaternion);o.position.lerpVectors(p,B.b[n][2],u)}else{o.quaternion.copy(q);o.position.copy(p)}if(to){const h=to.b[n];turn(h[0],o.quaternion,w,o.quaternion);o.position.lerpVectors(h[1],o.position,Math.min(1,w))}}
+  F.swords.forEach((s,j)=>{const a=A.s[j],b=B.s[j];if(!a)return;if(b&&B!==A)turn(a[0],b[0],id?late(DRAG):u,s.quaternion);else s.quaternion.copy(a[0]);s.visible=(u<.5||!b?a:b)[1];const h=to&&to.s[j];if(h)turn(h,s.quaternion,w,s.quaternion)});const nr=u<.5?A:B;for(const g of F.gs||[])g.visible=nr.ng;for(const g of F.bt||[])g.visible=nr.nb;
   if(w!=null){const H=this.now||(this.now={rp:new T.Vector3(),rq:new T.Quaternion(),b:A.b.map(()=>[new T.Quaternion(),new T.Vector3()]),s:[]});H.rp.copy(rp);H.rq.copy(F.root.quaternion);A.b.forEach(([nm],n)=>{H.b[n][0].copy(F.b[nm].quaternion);H.b[n][1].copy(F.b[nm].position)});H.s=F.swords.map(s=>s.quaternion.clone())}
   this.wind=nr.w;this.off=/_(c_|g_)?(idle)$/.test(k)?.75:/_(c_|g_)?(run|back|crouch|air|land)$/.test(k)?.42:0;return true}
  /* the two pictures of a run where the left and the right leg reach furthest forward: [[left, right], how many] */
