@@ -1,0 +1,3 @@
+// Every picture set of a class: the old ones (moves.js, moves-ph.js), the new attacks (kit-*.js) and everything with limbs missing or Boots on (cutsets.js).
+import*as KJ from'./kit-jugg.js';import*as KP from'./kit-phantom.js';import{more}from'./cutsets.js';
+export const sets2=(skin,m)=>{const O=m.sets(),K=skin!=='jugg'?KP:KJ,P=K.POSES,X=K.EXTRA||{};for(const w in P)for(const n in P[w])O[`s${w}_a_${n}`]={w:+w,...P[w][n]};for(const w in X)for(const n in X[w])O[n[0]==='@'?`s${w}_${n.slice(1)}`:`s${w}_a_${n}`]={w:+w,...X[w][n]};const R=more(O,skin);for(const w in X)for(const n in X[w])if(n[0]==='@')R[`s${w}_${n.slice(1)}`]={w:+w,...X[w][n]};return R};

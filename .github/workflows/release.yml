@@ -1,0 +1,31 @@
+name: Build the download
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the game together
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = '45.7.0'
+          $n = "electron-v$v-win32-x64.zip"
+          gh release download "v$v" --repo electron/electron --pattern $n --pattern SHASUMS256.txt
+          $want = ((Select-String -Path SHASUMS256.txt -Pattern ([regex]::Escape($n) + '$')).Line -split '\s+')[0]
+          if ((Get-FileHash $n -Algorithm SHA256).Hash -ne $want) { throw 'Electron download does not match its checksum' }
+          Expand-Archive $n Inkbout
+          Rename-Item Inkbout/electron.exe Inkbout.exe
+          Remove-Item Inkbout/resources/default_app.asar -ErrorAction SilentlyContinue
+          Get-ChildItem Inkbout/locales -Exclude en-US.pak | Remove-Item
+          Copy-Item app Inkbout/resources/app -Recurse
+          Copy-Item 'HOW TO PLAY.txt' Inkbout/
+          Compress-Archive Inkbout Inkbout.zip
+          gh release create $env:GITHUB_REF_NAME Inkbout.zip --title "Inkbout $env:GITHUB_REF_NAME" --notes 'Unzip the whole folder, then start Inkbout.exe.'
+          if ($LASTEXITCODE) { throw 'The release was not made' }
