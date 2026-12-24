@@ -37,7 +37,7 @@ export class Batch{constructor(mat){this.mat=mat;this.P=[];this.N=[];this.U=[];t
  lift([i,n],fn){const A=this.g.attributes.position,a=A.array,v=LV;for(let k=i;k<i+n;k++){v.x=this.o[k*3];v.y=this.o[k*3+1];v.z=this.o[k*3+2];fn(v);a[k*3]=v.x;a[k*3+1]=v.y;a[k*3+2]=v.z}A.addUpdateRange(i*3,n*3);A.needsUpdate=true}}
 const LV={x:0,y:0,z:0};
 const TX={},texs=[];const load=(n,u,rep)=>texs.push(new T.TextureLoader().loadAsync(u).then(t=>{t.colorSpace=T.SRGBColorSpace;t.magFilter=T.NearestFilter;t.minFilter=T.NearestMipmapLinearFilter;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;TX[n]=t}));
-const TILES=['road','pave','wood','brick','tar','carpet','plaster','cobble','icefl','purpfl','rock'];
+const TILES=['road','pave','wood','brick','tar','carpet','plaster','cobble','icefl','purpfl','redfl','rock'];
 for(const k of'abc'){load('h'+k,`art/street/house_${k}.png`);load('i'+k,`art/street/inside_${k}.png`)}for(const k of TILES)load(k,`art/tiles/${k}.png`,1);for(const k of'def')load('h'+k,`art/town/house_${k}.png`);for(const k of TN.TILES)load('t_'+k,`art/town/${k}.png`,1);
 export const PIC={crate:[96,85,90],bench:[190,98,56],bin:[62,76,0],car:[400,160,150],hydrant:[48,79,0],mailbox:[72,95,60],lamp:[70,414,0],sign:[130,232,8],shelf:[170,215,50],sofa:[210,105,80],table:[190,95,95],chair:[70,110,60],wardrobe:[150,225,62],bed:[150,112,210],barrel:[74,92,0],vase:[52,84,0],plant:[76,122,0],tv:[112,122,56],
  /* the forest */pot:[84,100,0],idol:[250,366,150],brazier:[92,226,0],boulder:[134,118,0],column:[132,236,0],jcrate:[100,108,96],rock:[272,224,0],stump:[196,128,0],tlog:[230,84,84],

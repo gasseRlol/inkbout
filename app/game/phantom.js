@@ -4,8 +4,8 @@ const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const S=.948,FY=.951;                        // as tall as Juggernaut
 /* joints read off his front view, model units, left side (x+) */
 const J={pelvis:[0,.2],spine_01:[0,.28],spine_02:[0,.355],spine_03:[0,.45],neck_01:[0,.63],Head:[0,.69],clavicle_l:[.03,.58],upperarm_l:[.2,.545],lowerarm_l:[.415,.53],hand_l:[.675,.525],thigh_l:[.105,.18],calf_l:[.18,-.21],foot_l:[.245,-.76],ball_l:[.27,-.9]};
-/* k black, p purple, s grey plate, v scarf, l light */
-export const PAL={k:0x2a2630,p:0x7d38c6,s:0x7d7686,v:0x5a1870,l:0xe452ff};
+/* k black, p red, s grey plate, v scarf, l light */
+export const PAL={k:0x2a2630,p:0x7d131f,s:0x7d7686,v:0x4a0a14,l:0xff3b40};
 let G,INFO,TEX;export const fit=makeFit({J,S,FY,cut:[.335,.4,-.06,.095]},()=>({G,INFO,TEX}));
 export async function loadPhantom(){const[m,im]=await Promise.all([new GLTFLoader().loadAsync('packs/phantom/body.glb'),new T.ImageLoader().loadAsync('designs/phantom_skin.png')]);let g;m.scene.traverse(o=>{if(o.isMesh)g=o.geometry});
  const P=g.attributes.position,N=P.count,I=g.index.array;

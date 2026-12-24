@@ -2,7 +2,7 @@
 import*as T from'three';
 /* shadow, main, light for each material */
 const hx=R=>R.map(r=>r.map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16))));
-export const PALS={phantom:{RAMP:hx([['15121d','2f2b38','5a5466'],['47207c','7d38c6','a96cf0'],['544e5e','857e90','bdb6c8'],['8f80a0','cdbedb','f6effc'],['300a3d','5c1a74','8d3fac'],['b52cec','e452ff','ffb0ff'],['5c0f22','ae222f','e0463e']]),KEY:[[42,38,48],[125,56,198],[125,118,134],[200,186,214],[90,24,112],[228,82,255],[190,20,30]]}};
+export const PALS={phantom:{RAMP:hx([['110f15','262229','4e464f'],['38070f','7d131f','ab2430'],['4c464e','7b737c','b6aeb6'],['8c8088','d0c4ca','f8f0f2'],['22040a','4a0a14','7a1420'],['dc1f2c','ff3b40','ffb39c'],['5c0f22','ae222f','e0463e']]),KEY:[[42,38,48],[125,19,31],[125,118,134],[200,186,214],[74,10,20],[255,59,64],[190,20,30]]}};
 const RAMP=[['17152a','353249','5d5b78'],['7d4526','dc9a38','ffdc7c'],['58122a','ae222f','dd4238'],['a08f98','efe3cf','fffaf0'],['5a3630','9c6c3e','dcae66'],['a83210','ff7a1a','ffc25a']].map(r=>r.map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16))));
 const KEY=[[47,43,53],[217,160,74],[163,38,44],[236,224,204],[107,75,48],[255,122,26]],INK=[14,9,22];
 const mkLut=(KEY,red)=>{const LUT=new Uint8Array(32768);for(let i=0;i<32768;i++){const r=(i>>10)*8+4,g=(i>>5&31)*8+4,b=(i&31)*8+4,mx=Math.max(r,g,b),mn=Math.min(r,g,b);let k=0,best=1e9;for(let q=0;q<KEY.length;q++){const c=KEY[q],d=(r-c[0])**2+(g-c[1])**2+(b-c[2])**2;if(d<best){best=d;k=q}}if(red&&r===mx&&mx>95&&mx-mn>mx*.62&&(g-b)<(mx-mn)*.22)k=2;if(red&&r>215&&g<150&&b<60)k=5;LUT[i]=k}return LUT};

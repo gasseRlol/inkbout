@@ -1,7 +1,7 @@
 // Online: up to four people in one room, joined by a code. Every game runs the whole fight itself; only what people press travels, straight from game to game.
 // The code finds the other game through two free public WebTorrent matchmakers, made for introducing two computers. They pass on one question and one answer, locked with the room code, and nothing after that.
 import*as GM from'./game.js';
-const{G,cam}=GM;export const VER='3d-4';
+const{G,cam}=GM;export const VER='3d-5';
 const HUBS=['wss://tracker.openwebtorrent.com','wss://tracker.webtorrent.dev'],AB='ACDEFGHJKLMNPQRTUVWXY34679',CLS=['phantom','jugg','arcanist'],MAX=4,W=9;
 export const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
 export const N={on:0,run:0,host:0,code:'',me:0,players:[],opts:{n:0,lv:'normal',style:'fast',map:'street'},msg:'',ping:0,wait:0,D:3,gid:0,ui:()=>{},begin:()=>{},gone:()=>{}};
